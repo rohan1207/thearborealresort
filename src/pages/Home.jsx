@@ -14,6 +14,7 @@ const PremiumAbout = lazy(() => import("../components/PremiumAbout"));
 const FAQSection = lazy(() => import("../components/FAQSection"));
 const Activities = lazy(() => import("../components/Activities"));
 const Villaslider = lazy(() => import("../components/Villaslider"));
+const InstagramReels = lazy(() => import("../components/InstagramReels"));
 // Loading placeholder component
 
 const SectionLoader = () => (
@@ -79,6 +80,9 @@ const Home = () => {
         </Suspense> */}
         <Suspense fallback={<SectionLoader />}>
           <Activities/>
+        </Suspense>
+        <Suspense fallback={null}>
+          <InstagramReels />
         </Suspense>
         <Suspense fallback={<SectionLoader />}>
           <BentoBlogs />
