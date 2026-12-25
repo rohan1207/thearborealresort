@@ -9,7 +9,6 @@ const ImageSlider = () => {
   const containerRef = useRef(null);
   const [totalWidth, setTotalWidth] = useState(0);
   const [viewportWidth, setViewportWidth] = useState(0);
-  const [loadedImages, setLoadedImages] = useState(new Set());
   const resizeTimeoutRef = useRef(null);
   const [singleSetWidth, setSingleSetWidth] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
@@ -87,6 +86,15 @@ const ImageSlider = () => {
     };
   }, [updateDimensions]);
 
+  // Recalculate when image set changes, but batch to avoid per-image thrash
+  useEffect(() => {
+    if (!images.length) return;
+    const timer = setTimeout(() => {
+      updateDimensions();
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [images.length, updateDimensions]);
+
   // Auto-scroll with infinite loop - seamless and scroll-aware
   useEffect(() => {
     if (totalWidth === 0 || viewportWidth === 0 || singleSetWidth === 0) return;
@@ -142,24 +150,6 @@ const ImageSlider = () => {
         return 'h-[194px] sm:h-[236px] w-[248px] sm:w-[314px]';
     }
   }, []);
-
-  // Handle image load with debouncing
-  const handleImageLoad = useCallback((index) => {
-    setLoadedImages(prev => {
-      const newSet = new Set(prev);
-      newSet.add(index);
-      return newSet;
-    });
-    
-    // Debounce full dimension recalculation so totalWidth and singleSetWidth
-    // are based on all loaded images, not just the first few.
-    if (resizeTimeoutRef.current) {
-      clearTimeout(resizeTimeoutRef.current);
-    }
-    resizeTimeoutRef.current = setTimeout(() => {
-      updateDimensions();
-    }, 100);
-  }, [updateDimensions]);
 
   const handlePrevious = useCallback(() => {
     setCurrentPosition(prev => {
@@ -281,7 +271,6 @@ const ImageSlider = () => {
                     decoding="async"
                     fetchPriority={isPriority ? 'high' : 'low'}
                     className={`${imageClass} object-cover`}
-                    onLoad={() => handleImageLoad(originalIndex)}
                   />
                 </div>
               );

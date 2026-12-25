@@ -9,11 +9,12 @@ const rooms = [
   { label: "Luxury Sunroom", slug: "luxury-sunroom" },
   { label: "Forest Bathtub", slug: "forest-bathtub" },
   { label: "Classic Sunroom", slug: "classic-sunroom" },
+  { label: "Majestic Suite", slug: "majestic-suite-2-bedroom" },
 ];
 
 // ── NEW: flat nav links used in the secondary strip ──
 const stripLinks = [
-  { to: "/",        label: "Home",      end: true },
+  { to: "/home",    label: "Home",      end: true },
   { to: "/rooms",   label: "Our Rooms", hasDropdown: true },
   { to: "/gallery", label: "Gallery" },
   { to: "/blog",    label: "Our Blogs" },
@@ -140,8 +141,8 @@ const Navbar = () => {
       <header
         className={`navbar-always-visible transition-all duration-700 ease-in-out ${
           isScrolled
-            ? "bg-[#2a2a2a]/95 backdrop-blur-md shadow-2xl"
-            : "bg-transparent backdrop-blur-none shadow-none"
+            ? "bg-[#2a2a2a]/[0.97] shadow-2xl"
+            : "bg-transparent shadow-none"
         }`}
         style={{
           position: 'fixed', top: 0, left: 0, right: 0,
@@ -287,7 +288,7 @@ const Navbar = () => {
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     className={`absolute top-full left-0 right-0 z-[10002] h-9 lg:h-10 flex items-center justify-center border-t whitespace-nowrap ${
                       isScrolled
-                        ? "bg-[#2a2a2a]/95 backdrop-blur-md border-white/10"
+                        ? "bg-[#2a2a2a]/[0.97] border-white/10"
                         : "bg-transparent border-black/10"
                     }`}
                     onMouseEnter={handleRoomsEnter}
@@ -365,7 +366,7 @@ const Navbar = () => {
               <div className="px-8 py-6 flex-1">
                 <div className="space-y-1">
                   {[
-                    { to: "/",        label: "Home" },
+                    { to: "/home",    label: "Home" },
                     { to: "/rooms",   label: "Our Rooms", hasDropdown: true },
                     { to: "/activities", label: "Activities" },
                     { to: "/gallery", label: "Gallery" },

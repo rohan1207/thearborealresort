@@ -99,9 +99,7 @@ const RoomShowcase = memo(() => {
       style={{
         transform: 'translateZ(0)',
         willChange: 'auto',
-        contentVisibility: 'auto',
         contain: 'layout style paint',
-        containIntrinsicSize: '700px 700px',
       }}
     >
       <div className="max-w-[1600px] mx-auto px-3 sm:px-4 md:px-8">

@@ -66,7 +66,7 @@ const BlogDetail = () => {
           </p>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 sm:px-6 py-2 text-xs sm:text-sm tracking-[0.16em] text-white font-medium uppercase hover:bg-[#000000] transition-all duration-300"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-sm hover:bg-[#000000] hover:shadow-md transition-all duration-300"
           >
             <span>Back to Stories</span>
           </Link>
@@ -227,7 +227,7 @@ const BlogDetail = () => {
             </div>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 sm:px-6 py-2 text-xs sm:text-sm tracking-[0.16em] text-white font-medium uppercase hover:bg-[#000000] transition-all duration-300"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-sm hover:bg-[#000000] hover:shadow-md transition-all duration-300"
             >
               <span>All Stories</span>
             </Link>

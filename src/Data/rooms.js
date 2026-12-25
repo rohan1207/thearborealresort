@@ -188,6 +188,61 @@ export const ROOMS = [
       },
     ],
   },
+  {
+    id: 5,
+    baseName: "Majestic Suite 2 Bedroom",
+    slug: "majestic-suite-2-bedroom",
+    name: [
+      "Limited Period - Majestic Suite 2 Bedroom CP",
+      "Majestic Suite 2 Bedroom CP",
+      "Majestic Suite",
+    ],
+    description:
+      "Majestic Suite – 2 Bedroom with Private Pool offers an indulgent blend of spacious comfort, privacy, and modern luxury. Spread across 1,400 sq. ft., this elegant two-bedroom suite features a private temperature-controlled pool with an integrated jacuzzi - creating the perfect setting to unwind, relax, and enjoy a truly luxurious stay.",
+    stayIncludes: [
+      "Daily Breakfast",
+      "In-room refreshments",
+      "Round-trip transfer from Lonavala station (3 nights+)",
+      "Forest Trail activity",
+      "Welcome drink on arrival",
+      "Complimentary Wi-Fi",
+      "Complimentary parking",
+    ],
+    amenities: [
+      { label: "Mountain with Forest View", icon: FiEye },
+      { label: "Mini Bar", icon: FiDroplet },
+      { label: "Wi-fi", icon: FiWifi },
+      { label: "Room with Sofa & Work Table", icon: FiHome },
+      { label: "In room tea and coffee", icon: FiCoffee },
+      { label: "Private balcony with Pool", icon: FiGrid },
+      { label: "Four-Poster Bed", icon: FiHome },
+      { label: "Ensuite bathroom with toiletries", icon: FiMonitor },
+      { label: "Double Sized Bathtub (2 ppl)", icon: FiWind },
+      { label: "Air conditioning", icon: FiWind },
+    ],
+    features: [
+      {
+        title: "Private Pool",
+        image:
+          "https://pub-3488f520470b4fc5a709387fc06b1029.r2.dev/Arboreal/rooms/1786467005278-54da08a8-1fd1-40f3-87b1-b6c8262fd799.jpeg",
+      },
+      {
+        title: "Spacious Suite",
+        image:
+          "https://pub-3488f520470b4fc5a709387fc06b1029.r2.dev/Arboreal/rooms/1786467006570-ca20d9bf-7a22-42a6-afdf-9c072a63503a.jpeg",
+      },
+      {
+        title: "Two Bedrooms",
+        image:
+          "https://pub-3488f520470b4fc5a709387fc06b1029.r2.dev/Arboreal/rooms/1786467007573-c31e37fc-74c9-4fb3-8c7d-89f64dd6ec0a.jpeg",
+      },
+      {
+        title: "Living Space",
+        image:
+          "https://pub-3488f520470b4fc5a709387fc06b1029.r2.dev/Arboreal/rooms/1786467008570-4e1ed182-6d04-46c1-a833-76decd92f2d7.jpeg",
+      },
+    ],
+  },
 ];
 
 // Helper function to find room data by name

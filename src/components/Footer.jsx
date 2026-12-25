@@ -51,7 +51,7 @@ const Footer = () => {
             variants={fadeInUp}
             className="space-y-3 sm:space-y-4 text-center"
           >
-            <Link to="/" className="inline-block group">
+            <Link to="/home" className="inline-block group">
               <img
                 src="/blacklogo.png"
                 alt="Arboreal Resort"

@@ -140,6 +140,19 @@ html.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
+@keyframes scroll-dot-bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(10px); }
+}
+
+.scroll-dot-bounce {
+  animation: scroll-dot-bounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-dot-bounce { animation: none; }
+}
+
 /* Custom font classes */
 .font-cormorant {
   font-family: "Cormorant Garamond", serif;

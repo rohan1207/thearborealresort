@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { apiFetch } from "../utils/api";
 
 // Default home settings to prevent blocking
@@ -12,69 +12,78 @@ const DEFAULT_HOME_SETTINGS = {
   heroPosterUrl: "",
 };
 
+// Shared module-level cache to prevent duplicate /home fetches
+let homeSettingsCache = DEFAULT_HOME_SETTINGS;
+let homeSettingsPromise = null;
+
 export const useHomeSettings = () => {
   // Start with defaults immediately (non-blocking)
-  const [settings, setSettings] = useState(DEFAULT_HOME_SETTINGS);
+  const [settings, setSettings] = useState(homeSettingsCache);
   const [loading, setLoading] = useState(false); // Start as false since we have defaults
   const [error, setError] = useState(null);
-  const hasFetchedRef = useRef(false);
 
   useEffect(() => {
-    // Only fetch once to prevent duplicate API calls
-    if (hasFetchedRef.current) return;
+    let mounted = true;
 
-    const fetchSettings = async () => {
-      try {
-        setLoading(true);
+    const fetchSettingsOnce = async () => {
+      // Reuse in-flight fetch if one already exists
+      if (homeSettingsPromise) {
+        return homeSettingsPromise;
+      }
+
+      homeSettingsPromise = (async () => {
         const data = await apiFetch("/home");
         if (data.success && data.settings) {
-          // Debug: inspect home settings coming from backend (including sliderImages)
-          console.log(
-            "[HomeSettings] Loaded settings from backend:",
-            data.settings
-          );
-          console.log(
-            "[HomeSettings] sliderImages count:",
-            Array.isArray(data.settings.sliderImages)
-              ? data.settings.sliderImages.length
-              : 0
-          );
-          // Defer state update to avoid interrupting scroll
-          const updateSettings = () => {
-            if (!window.isLenisScrolling) {
-              setSettings(data.settings);
-            } else {
-              // Wait for scroll to end before updating
-              const checkScroll = setInterval(() => {
-                if (!window.isLenisScrolling) {
-                  setSettings(data.settings);
-                  clearInterval(checkScroll);
-                }
-              }, 100);
-              // Fallback: update after 2 seconds even if still scrolling
-              setTimeout(() => {
-                clearInterval(checkScroll);
-                setSettings(data.settings);
-              }, 2000);
-            }
-          };
-          requestAnimationFrame(updateSettings);
-        } else {
-          // Keep defaults if API fails
-          console.warn('Home settings fetch failed, using defaults');
+          homeSettingsCache = data.settings;
+          return data.settings;
         }
+        return homeSettingsCache;
+      })();
+
+      try {
+        const resolvedSettings = await homeSettingsPromise;
+        return resolvedSettings;
       } catch (err) {
-        console.error('Failed to fetch home settings:', err);
-        setError(err.message || "Failed to fetch home settings");
-        // Keep defaults - don't overwrite with empty object
-      } finally {
-        setLoading(false);
-        hasFetchedRef.current = true;
+        // Reset promise so future attempts can retry on failure
+        homeSettingsPromise = null;
+        throw err;
       }
     };
 
-    // Fetch in background, don't block render
-    fetchSettings();
+    // If we already have non-default cached settings, use them immediately
+    if (homeSettingsCache !== DEFAULT_HOME_SETTINGS && mounted) {
+      setSettings(homeSettingsCache);
+      return () => {
+        mounted = false;
+      };
+    }
+
+    const run = async () => {
+      try {
+        setLoading(true);
+        const resolvedSettings = await fetchSettingsOnce();
+        if (mounted) {
+          requestAnimationFrame(() => {
+            setSettings(resolvedSettings);
+          });
+        }
+      } catch (err) {
+        console.error("Failed to fetch home settings:", err);
+        if (mounted) {
+          setError(err.message || "Failed to fetch home settings");
+        }
+      } finally {
+        if (mounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    run();
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return { settings, loading, error };

@@ -7,8 +7,7 @@ const Hero = () => {
   const [isMuted, setIsMuted] = useState(true);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(true);
   const videoRef = useRef(null);
   const frameRef = useRef(null);
 
@@ -16,34 +15,6 @@ const Hero = () => {
   const HERO_VIDEO_SRC = "/YOUTUBE.mp4";
   const heroPosterFromSettings = settings?.heroPosterUrl || "";
   const FALLBACK_POSTER = "/video_alt.png";
-
-  // Detect mobile device
-  useEffect(() => {
-    const checkMobile = () => {
-      const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
-      setIsMobile(isMobileDevice);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  // Load immediately on /home (landing already pre-warms hero video)
-  useEffect(() => {
-    const primed = (() => {
-      try {
-        return sessionStorage.getItem("heroVideoPrimed") === "1";
-      } catch (_) {
-        return false;
-      }
-    })();
-    if (primed) {
-      setShouldLoadVideo(true);
-      return;
-    }
-    const timer = setTimeout(() => setShouldLoadVideo(true), isMobile ? 250 : 120);
-    return () => clearTimeout(timer);
-  }, [isMobile]);
 
   // Start playback only when the framed hero is in viewport
   useEffect(() => {

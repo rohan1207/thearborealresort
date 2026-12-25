@@ -16,9 +16,7 @@ const LocationMap = () => {
       style={{
         transform: 'translateZ(0)',
         willChange: 'auto',
-        contentVisibility: 'auto',
         contain: 'layout style paint',
-        containIntrinsicSize: '700px 700px',
       }}
     >
       <div className="max-w-7xl mx-auto">

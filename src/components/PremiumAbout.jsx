@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useHomeSettings } from "../hooks/useHomeSettings";
+import NatureDecor from "./NatureDecor";
 
 const FALLBACK_TOP_IMAGE =
   "https://res.cloudinary.com/dxevy8mea/image/upload/q_auto:good,w_1200,f_auto/Arboreal/accommodation/ac2";
@@ -65,15 +66,17 @@ const PremiumAbout = () => {
   return (
     <section
       ref={containerRef}
-      className="relative w-full bg-[#f5f3ed] overflow-hidden py-12 sm:py-16 lg:py-14 xl:py-16"
+      className="relative isolate w-full bg-[#f5f3ed] overflow-hidden py-12 sm:py-16 lg:py-14 xl:py-16"
     >
+      <NatureDecor />
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 xl:gap-24 items-center">
           
           {/* Left Column - Text Content */}
           <motion.div
             className="space-y-4 sm:space-y-5 lg:space-y-8 z-10 order-2 lg:order-1"
-            style={{ opacity: textOpacity, y: textY }}
+            style={{ opacity: textOpacity, y: textY, willChange: "transform, opacity" }}
           >
             {/* Label */}
             <motion.p
@@ -162,17 +165,9 @@ const PremiumAbout = () => {
                 <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#1a1a1a]/50 via-[#1a1a1a]/30 to-transparent" />
 
                 {/* Bouncing dot */}
-                <motion.div
-                  style={{ position: "absolute", bottom: 0, left: "50%", x: "-50%" }}
-                  animate={{ y: [0, 10] }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                    type: "spring",
-                    stiffness: 200,
-                    damping: 16,
-                  }}
+                <div
+                  className="scroll-dot-bounce"
+                  style={{ position: "absolute", bottom: 0, left: "50%" }}
                 >
                   <div
                     style={{
@@ -187,7 +182,7 @@ const PremiumAbout = () => {
                       boxShadow: "0 0 6px rgba(0,0,0,0.45)",
                     }}
                   />
-                </motion.div>
+                </div>
               </div>
             </motion.div>
           </motion.div>

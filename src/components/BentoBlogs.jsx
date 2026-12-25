@@ -73,9 +73,7 @@ const BentoBlogs = memo(() => {
       style={{
         transform: 'translateZ(0)',
         willChange: 'auto',
-        contentVisibility: 'auto',
         contain: 'layout style paint',
-        containIntrinsicSize: '800px 800px',
       }}
     >
       <div className="max-w-7xl mx-auto">
@@ -147,16 +145,16 @@ const BentoBlogs = memo(() => {
                     {blog.description}
                   </p>
                 </div>
-                <div className="mt-auto ml-auto">
+                <div className="mt-auto self-end">
                   <Link
                     to={blog.link}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-4 sm:px-5 py-2 text-[10px] sm:text-xs tracking-[0.16em] text-white font-medium uppercase hover:bg-[#000000] transition-all duration-300 group/link"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#1a1a1a] px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] tracking-[0.18em] text-white font-medium uppercase shadow-sm hover:bg-[#000000] hover:shadow-md transition-all duration-300 group/link"
                   >
                     <span>
-                      Read
+                      Read More
                     </span>
                     <svg
-                      className="w-3 h-3 sm:w-4 sm:h-4 transform group-hover/link:translate-x-1 transition-transform duration-300"
+                      className="w-3 h-3 transform group-hover/link:translate-x-0.5 transition-transform duration-300"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -180,12 +178,11 @@ const BentoBlogs = memo(() => {
           className="flex justify-center mt-8 sm:mt-10 md:mt-12 lg:mt-16"
           style={{ transform: 'translateZ(0)', willChange: 'opacity, transform' }}
         >
-          <Link to="/blog">
-            <button className="group relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-[#1a1a1a] transition-all duration-300 hover:bg-[#000000]">
-              <span className="relative z-10 text-xs sm:text-sm tracking-[0.18em] text-white font-medium uppercase transition-colors duration-300">
-                View All Blogs
-              </span>
-            </button>
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-sm hover:bg-[#000000] hover:shadow-md transition-all duration-300"
+          >
+            View All Blogs
           </Link>
         </div>
       </div>

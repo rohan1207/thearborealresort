@@ -234,11 +234,11 @@ const BlogPage = () => {
                       </p>
                       <Link
                         to={`/blog/${blog.slug}`}
-                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-4 sm:px-5 py-2 text-[10px] sm:text-xs tracking-[0.16em] text-white font-medium uppercase hover:bg-[#000000] transition-all duration-300"
+                        className="mt-4 self-end inline-flex items-center gap-1.5 rounded-full bg-[#1a1a1a] px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] tracking-[0.18em] text-white font-medium uppercase shadow-sm hover:bg-[#000000] hover:shadow-md transition-all duration-300"
                       >
                         <span>Read More</span>
                         <svg
-                          className="w-3 h-3 sm:w-4 sm:h-4"
+                          className="w-3 h-3"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -261,11 +261,9 @@ const BlogPage = () => {
                 <div className="flex justify-center mt-10 sm:mt-12">
                   <button
                     onClick={() => setShowAll(true)}
-                    className="group relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-[#1a1a1a] transition-all duration-300 hover:bg-[#000000]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-sm hover:bg-[#000000] hover:shadow-md transition-all duration-300"
                   >
-                    <span className="relative z-10 text-xs sm:text-sm tracking-[0.18em] text-white font-medium uppercase transition-colors duration-300">
-                      View More Blogs
-                    </span>
+                    View More Blogs
                   </button>
                 </div>
               )}

@@ -1,11 +1,30 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+
+const LANDING_SEEN_KEY = "arborealLandingSeen";
+
+const hasSeenLanding = () => {
+  try {
+    return sessionStorage.getItem(LANDING_SEEN_KEY) === "1";
+  } catch (_) {
+    return false;
+  }
+};
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const [isExiting, setIsExiting] = useState(false);
+  // Read once so the flag written below doesn't redirect mid-intro on re-render
+  const [alreadySeen] = useState(hasSeenLanding);
   const HERO_VIDEO_SRC = "/YOUTUBE.mp4";
+
+  useEffect(() => {
+    if (alreadySeen) return;
+    try {
+      sessionStorage.setItem(LANDING_SEEN_KEY, "1");
+    } catch (_) {}
+  }, [alreadySeen]);
 
   const handleVideoEnd = () => {
     setIsExiting(true);
@@ -13,6 +32,10 @@ const LandingPage = () => {
       navigate("/home");
     }, 450);
   };
+
+  if (alreadySeen) {
+    return <Navigate to="/home" replace />;
+  }
 
   return (
     <motion.main
