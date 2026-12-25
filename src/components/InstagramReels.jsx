@@ -5,11 +5,26 @@ const INSTAGRAM_HANDLE = "arborealresort";
 const INSTAGRAM_PROFILE_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 const INSTAGRAM_POST_REGEX = /instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/i;
 
-const toEmbedUrl = (url) => {
+// Instagram embeds always render a fixed layout (measured at any width):
+//   header (avatar, username, "View profile")   54px
+//   media box                                  width × MEDIA_RATIO, with a 9:16 video letterboxed inside
+//   footer (likes, comments, captions)         below
+// The iframe is oversized and shifted so the card only shows the 9:16 video.
+const EMBED_HEADER = 54;
+const EMBED_IFRAME_HEIGHT = 800;
+// iframe px per card px: cardWidth = mediaHeight × 9/16 = iframeWidth × ratio × 9/16
+const reelCrop = (mediaRatio) => 1 / ((mediaRatio * 9) / 16);
+
+const parseEmbed = (url) => {
   const match = String(url || "").match(INSTAGRAM_POST_REGEX);
   if (!match) return null;
-  const type = match[1].toLowerCase() === "p" ? "p" : "reel";
-  return `https://www.instagram.com/${type}/${match[2]}/embed/`;
+  const isPost = match[1].toLowerCase() === "p";
+  return {
+    key: match[2],
+    src: `https://www.instagram.com/${isPost ? "p" : "reel"}/${match[2]}/embed/`,
+    // /reel/ media box is 4:5 tall, /p/ media box is 3:4 tall
+    scale: reelCrop(isPost ? 4 / 3 : 5 / 4),
+  };
 };
 
 const InstagramIcon = ({ className }) => (
@@ -42,7 +57,7 @@ const InstagramReels = () => {
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
-  const embeds = (settings?.instagramReels || []).map(toEmbedUrl).filter(Boolean);
+  const embeds = (settings?.instagramReels || []).map(parseEmbed).filter(Boolean);
 
   // Instagram embeds are heavy; only mount them once the section is close to the viewport
   useEffect(() => {
@@ -81,8 +96,10 @@ const InstagramReels = () => {
     const track = trackRef.current;
     if (!track) return;
     const card = track.querySelector("[data-reel-card]");
-    const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
-    track.scrollBy({ left: direction * step, behavior: "smooth" });
+    const cardWidth = card ? card.getBoundingClientRect().width : track.clientWidth * 0.6;
+    // Move by roughly one screen of cards, at least one card
+    const perScreen = Math.max(1, Math.floor(track.clientWidth / (cardWidth + 16)));
+    track.scrollBy({ left: direction * perScreen * (cardWidth + 16), behavior: "smooth" });
   };
 
   if (embeds.length === 0) return null;
@@ -96,7 +113,7 @@ const InstagramReels = () => {
               @{INSTAGRAM_HANDLE}
             </p>
             <h2 className="text-2xl sm:text-3xl text-[#1a1a1a] leading-tight font-normal" style={{ letterSpacing: "0.02em" }}>
-              Moments From The Forest
+              Moments From The Resort
             </h2>
           </div>
 
@@ -111,7 +128,7 @@ const InstagramReels = () => {
               Follow Us
             </a>
             {embeds.length > 1 && (
-              <div className="hidden sm:flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <ArrowButton direction="left" onClick={() => scrollByCards(-1)} disabled={!canScrollPrev} />
                 <ArrowButton direction="right" onClick={() => scrollByCards(1)} disabled={!canScrollNext} />
               </div>
@@ -124,14 +141,13 @@ const InstagramReels = () => {
           onScroll={updateArrows}
           className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0"
         >
-          {embeds.map((src, index) => (
+          {embeds.map(({ key, src, scale }, index) => (
             <div
-              key={src}
+              key={key}
               data-reel-card
-              className="relative h-[416px] w-[290px] sm:h-[454px] sm:w-[320px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-[#1a1a1a]/10 bg-white shadow-sm"
+              className="relative aspect-[9/16] w-[230px] sm:w-[260px] lg:w-[280px] flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-black shadow-sm"
             >
               {nearViewport ? (
-                // Card height = embed header (54px) + 4:5 media, so the likes/comments footer is clipped
                 <iframe
                   src={src}
                   title={`Instagram reel ${index + 1} by @${INSTAGRAM_HANDLE}`}
@@ -139,10 +155,16 @@ const InstagramReels = () => {
                   scrolling="no"
                   allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
                   allowFullScreen
-                  className="absolute left-0 top-0 h-[700px] w-full border-0"
+                  className="absolute max-w-none border-0"
+                  style={{
+                    width: `${scale * 100}%`,
+                    height: `${EMBED_IFRAME_HEIGHT}px`,
+                    left: `${((1 - scale) / 2) * 100}%`,
+                    top: `${-EMBED_HEADER}px`,
+                  }}
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-[#1a1a1a]/20">
+                <div className="flex h-full w-full items-center justify-center text-white/20">
                   <InstagramIcon className="h-10 w-10" />
                 </div>
               )}
